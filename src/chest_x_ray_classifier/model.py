@@ -24,11 +24,11 @@ class ChestDenseNet121(nn.Module):
         return self.model(x)
 
 class ChestResNet18(nn.Module):
-    def __init__(self) -> None:
+    def __init__(self, pretrained: bool = True) -> None:
         super().__init__()
 
         self.model = resnet18(
-            weights=ResNet18_Weights.IMAGENET1K_V1
+            weights=ResNet18_Weights.IMAGENET1K_V1 if pretrained else None
         )
 
         self.model.conv1.stride = (1, 1)

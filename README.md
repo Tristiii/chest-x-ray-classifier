@@ -27,3 +27,17 @@ For now, only a variant of ResNet18 has been implemented. Accuracy, loss, F1-sco
 ## 3. Results
 
 The ResNet18-like model obtains an accuracy of 90,71%, F1-score of 0.1624 and AUROC of 0.6952 on the test dataset.
+
+## 4. Desktop app
+
+Install the project dependencies and launch the PySide6 viewer:
+
+```shell
+uv sync
+uv run chest-x-ray-classifier
+```
+
+The app loads `models/resnet18_weights.pth` and randomly selects images from the
+ChestMNIST test split (downloaded by MedMNIST on first launch). Drag the
+comparison slider to reveal the Grad-CAM overlay. The prediction scores and
+heatmap are for educational use only and are not a medical diagnosis.
